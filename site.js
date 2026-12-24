@@ -7,6 +7,20 @@ function syncTheme() {
   document.querySelector('meta[name="theme-color"]').content = isLight ? '#ffffff' : '#181818';
 }
 syncTheme();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+  let saved;
+  try { saved = localStorage.getItem('mohammed-theme'); } catch { /* Use the OS preference. */ }
+  if (!['light', 'dark'].includes(saved)) {
+    root.dataset.theme = event.matches ? 'dark' : 'light';
+    syncTheme();
+  }
+});
+// Initialise once, keeping subsequent visitor choices when resizing the page.
+if (matchMedia('(min-width: 761px)').matches) {
+  document.querySelectorAll('.career-role').forEach(role => {
+    if (role.querySelector('ul')) role.open = true;
+  });
+}
 themeButton.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('mohammed-theme', root.dataset.theme); } catch { /* The toggle also works when storage is blocked. */ }
