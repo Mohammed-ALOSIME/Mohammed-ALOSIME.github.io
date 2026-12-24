@@ -1,0 +1,41 @@
+/* One native dialog for all photos and document pages. */
+html.viewer-open { overflow: hidden; }
+.media-viewer {
+  width: min(1180px, calc(100% - 48px));
+  max-width: none;
+  height: min(920px, 92dvh);
+  max-height: 92dvh;
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+.media-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.media-viewer::backdrop { background: rgb(0 0 0 / .8); }
+.media-viewer-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 20px; border-block-end: 1px solid var(--line); }
+.media-viewer-header h2 { font-size: 19px; line-height: 1.5; }
+.media-viewer-close { flex-shrink: 0; }
+.media-viewer-controls { display: flex; flex-shrink: 0; gap: 4px; }
+.media-viewer-zoom[aria-pressed='true'] { background: var(--surface-raised); }
+.media-viewer-body { overflow: auto; overscroll-behavior: contain; padding: 24px; background: var(--surface); direction: ltr; }
+.media-viewer-body:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.media-viewer-page { margin: 0 auto 24px; max-width: 1100px; }
+.media-viewer-page:last-child { margin-block-end: 0; }
+.media-viewer-page img { width: auto; height: auto; max-height: calc(92dvh - 132px); object-fit: contain; margin: auto; }
+.media-viewer[data-single='true'] .media-viewer-body { display: grid; place-items: center; }
+.media-viewer[data-kind='photo'] .media-viewer-page { margin: 0; }
+.media-viewer[data-kind='photo'] img { width: auto; max-height: calc(92dvh - 132px); object-fit: contain; }
+.media-viewer.is-zoomed .media-viewer-page { width: max-content; min-width: 100%; max-width: none; }
+.media-viewer.is-zoomed .media-viewer-body { display: block; }
+.media-viewer.is-zoomed .media-viewer-page img { max-width: none; max-height: none; margin: 0; }
+.media-viewer-error { padding: 24px; color: var(--text); font-size: 16px; text-align: center; }
+@media (max-width: 760px) {
+  .media-viewer { width: calc(100% - 16px); height: 94dvh; max-height: 94dvh; border-radius: 6px; }
+  .media-viewer-header { padding: 8px 12px; gap: 12px; }
+  .media-viewer-header h2 { font-size: 17px; }
+  .media-viewer-body { padding: 12px; }
+  .media-viewer .media-viewer-page img { max-height: calc(94dvh - 112px); }
+  .media-viewer.is-zoomed .media-viewer-page img { max-height: none; }
+}
