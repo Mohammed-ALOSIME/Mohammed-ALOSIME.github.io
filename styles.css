@@ -83,10 +83,9 @@ svg { flex-shrink: 0; }
 .social-links a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 6px; background: var(--surface); }
 .social-links a:hover { color: var(--accent); background: var(--surface-raised); }
 .social-links .icon { width: 21px; height: 21px; }
-.cv-link { display: inline-flex; gap: 10px; align-items: center; padding-block: 12px; font-size: 15px; }
+.cv-link { display: inline-flex; gap: 10px; align-items: center; padding: 12px 0; border: 0; background: transparent; font-size: 15px; }
 .cv-link:hover { color: var(--accent); }
 .cv-link .icon { width: 20px; height: 20px; }
-.cv-link small { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; }
 .location { display: flex; align-items: center; gap: 8px; margin-block-start: 20px; color: var(--muted); font-size: 13px; }
 .location .icon { width: 15px; height: 15px; }
 .portrait-composition { min-width: 0; align-self: end; }
@@ -103,6 +102,8 @@ svg { flex-shrink: 0; }
 .land-number { display: flex; align-items: baseline; gap: 12px; font-size: clamp(64px, 7.5vw, 100px); font-weight: 500; line-height: 1.1; letter-spacing: -4px; white-space: nowrap; }
 .land-number>.approximation { font-size: 24px; color: var(--muted); letter-spacing: 0; }
 .area-value { display: inline-flex; direction: ltr; unicode-bidi: isolate; align-items: baseline; gap: .25em; white-space: nowrap; }
+.area-value[dir='rtl'],.metric-unit[dir='rtl'] { direction: rtl; }
+.inline-area .metric-unit { font-size: .85em; color: inherit; }
 .metric-unit { display: inline-flex; direction: ltr; unicode-bidi: isolate; align-items: baseline; gap: 0; font-size: clamp(16px, .5em, 22px); font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--muted); }
 .metric-unit sup { position: relative; top: -.6em; font-size: .65em; line-height: 0; }
 .land-number .metric-unit { font-size: clamp(20px, .28em, 28px); }
@@ -182,14 +183,15 @@ svg { flex-shrink: 0; }
 .expertise-item ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 16px; color: var(--muted); }
 .certifications { display: grid; }
 .certificate { border-block-start: 1px solid var(--line); }
-.certificate-row { display: flex; align-items: start; justify-content: space-between; gap: 32px; padding: 22px 12px; }
-a.certificate-row:hover { background: var(--surface); }
-.certificate h3 { font-size: 19px; line-height: 1.6; }
+.certificate-row { display: flex; width: 100%; align-items: start; justify-content: space-between; gap: 32px; padding: 22px 12px; border: 0; background: transparent; text-align: start; }
+button.certificate-row:hover { background: var(--surface); }
+.credential-name { display: block; font-size: 19px; font-weight: 500; line-height: 1.6; }
 .credential-issuer,.credential-note { font-size: 14px; color: var(--muted); margin-block-start: 4px; }
+.credential-issuer,.credential-note,.credential-meta>span { display: block; }
 .credential-meta { flex-shrink: 0; text-align: end; font-size: 14px; color: var(--muted); }
 .credential-meta .text-link { display: inline-block; margin-block-start: 8px; }
 .text-link { color: var(--accent); font-size: 15px; }
-a.text-link:hover,.publication:hover .text-link { text-decoration: underline; text-underline-offset: 4px; }
+a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .additional-training { border-block: 1px solid var(--line); margin-block-end: 36px; }
 .additional-training summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; padding: 20px 12px; font-size: 19px; }
 .additional-training summary::-webkit-details-marker { display: none; }
@@ -206,14 +208,17 @@ a.text-link:hover,.publication:hover .text-link { text-decoration: underline; te
 .work-list { margin-block-start: 56px; }
 .work-title { font-size: 26px; margin-block-end: 24px; }
 .work-case { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 48px; padding-block: 32px; border-block-start: 1px solid var(--line); }
-.work-copy h4 { font-size: 23px; margin-block-end: 12px; }
+.work-heading { display: flex; gap: 12px; align-items: start; margin-block-end: 12px; }
+.work-copy h4 { font-size: 23px; }
+.work-post { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; color: var(--muted); border-radius: 4px; }
+.work-post .icon { width: 18px; height: 18px; }
+.work-post:hover { color: var(--accent); background: var(--bg); }
+.image-trigger { display: block; border: 0; padding: 0; min-width: 0; background: transparent; cursor: zoom-in; }
 .work-copy p { font-size: 16px; color: var(--muted); margin-block-end: 16px; max-width: 600px; }
-.work-case figure { margin: 0; }
 .work-images { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
 .work-images img { width: 100%; height: 340px; object-fit: contain; background: var(--bg); }
 .work-pair { grid-template-columns: 1.4fr 1fr; }
 .work-pair img { height: 250px; object-fit: cover; }
-figcaption { font-size: 14px; color: var(--muted); margin-block-start: 10px; }
 .publication { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 32px; border-block-start: 1px solid var(--line); padding-block-start: 32px; margin-block-start: 8px; }
 .publication img { width: 140px; height: 198px; object-fit: contain; }
 .publication h3 { font-size: 24px; margin-block: 4px 12px; }
@@ -309,7 +314,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-block-start: 10px; }
   .section-heading { margin-block-end: 28px; }
   .section-heading h2 { font-size: 28px; }
   .land-total { display: block; margin-block-end: 24px; }
-  .land-number { font-size: clamp(52px, 16vw, 68px); gap: 8px; justify-content: flex-end; margin-block-end: 16px; letter-spacing: -3px; }
+  .land-number { font-size: clamp(52px, 16vw, 68px); gap: 8px; justify-content: flex-start; margin-block-end: 16px; letter-spacing: -3px; }
   .land-number>.approximation { font-size: 20px; }
   [lang='en'] .land-number { justify-content: flex-start; }
   .land-total h3 { font-size: 20px; max-width: none; }
@@ -345,7 +350,6 @@ figcaption { font-size: 14px; color: var(--muted); margin-block-start: 10px; }
   .expertise-item h3 { font-size: 22px; }
   .expertise-item ul { grid-template-columns: 1fr; margin-block-start: 12px; font-size: 16px; gap: 8px; }
   .certificate-row { display: block; padding: 20px 0; }
-  .certificate h3 { font-size: 19px; }
   .credential-meta { text-align: start; margin-block-start: 8px; }
   .credential-meta .text-link { margin-block-start: 4px; }
   .additional-training ul { grid-template-columns: 1fr; }
