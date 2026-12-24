@@ -1,0 +1,56 @@
+{
+  "/assets/Mohammed-Al-Osaimi-CV.pdf": [
+    {
+      "src": "/assets/previews/Mohammed-Al-Osaimi-CV-1.png",
+      "width": 1192,
+      "height": 1686
+    },
+    {
+      "src": "/assets/previews/Mohammed-Al-Osaimi-CV-2.png",
+      "width": 1192,
+      "height": 1686
+    }
+  ],
+  "/assets/certificates/iff-real-estate-2026.pdf": [
+    {
+      "src": "/assets/previews/iff-real-estate-2026-1.png",
+      "width": 1684,
+      "height": 1191
+    }
+  ],
+  "/assets/certificates/maintenance-reliability-2023.pdf": [
+    {
+      "src": "/assets/previews/maintenance-reliability-2023-1.png",
+      "width": 1684,
+      "height": 1191
+    }
+  ],
+  "/assets/certificates/sce-professional-accreditation.pdf": [
+    {
+      "src": "/assets/previews/sce-professional-accreditation-1.png",
+      "width": 1684,
+      "height": 1191
+    }
+  ],
+  "/assets/certificates/us-embassy-appreciation-2021.pdf": [
+    {
+      "src": "/assets/previews/us-embassy-appreciation-2021-1.png",
+      "width": 1684,
+      "height": 1190
+    }
+  ],
+  "/assets/certificates/cfm-training-2024.jpeg": [
+    {
+      "src": "/assets/certificates/cfm-training-2024.jpeg",
+      "width": 1280,
+      "height": 905
+    }
+  ],
+  "/assets/certificates/fmp-2022.jpeg": [
+    {
+      "src": "/assets/certificates/fmp-2022.jpeg",
+      "width": 1179,
+      "height": 883
+    }
+  ]
+}
