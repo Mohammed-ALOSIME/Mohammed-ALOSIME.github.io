@@ -3,6 +3,7 @@ const viewerBody = viewer.querySelector('.media-viewer-body');
 const viewerTitle = viewer.querySelector('#media-viewer-title');
 const isArabic = document.documentElement.lang === 'ar';
 const zoomButton = viewer.querySelector('.media-viewer-zoom');
+const downloadLink = viewer.querySelector('.media-viewer-download');
 let viewerTrigger;
 
 document.addEventListener('click', event => {
@@ -13,6 +14,13 @@ document.addEventListener('click', event => {
   viewerTitle.textContent = trigger.dataset.mediaTitle;
   viewer.dataset.kind = trigger.dataset.mediaKind;
   viewer.dataset.single = String(images.length === 1);
+  downloadLink.hidden = !trigger.dataset.mediaDownload;
+  if (trigger.dataset.mediaDownload) {
+    downloadLink.href = trigger.dataset.mediaDownload;
+    downloadLink.download = trigger.dataset.mediaDownload.split('/').pop();
+  } else {
+    downloadLink.removeAttribute('href');
+  }
   viewer.classList.remove('is-zoomed');
   zoomButton.setAttribute('aria-pressed', 'false');
   viewerBody.replaceChildren();
@@ -53,6 +61,8 @@ viewer.addEventListener('click', event => {
       event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
 });
 viewer.addEventListener('close', () => {
+  downloadLink.hidden = true;
+  downloadLink.removeAttribute('href');
   document.documentElement.classList.remove('viewer-open');
   viewerBody.replaceChildren();
   if (viewerTrigger?.isConnected) viewerTrigger.focus({ preventScroll: true });

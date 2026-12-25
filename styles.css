@@ -196,10 +196,7 @@ button.certificate-row:hover { background: var(--surface); }
 .text-link { color: var(--accent); font-size: 15px; }
 a.text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .additional-training { border-block: 1px solid var(--line); margin-block-end: 36px; }
-.additional-training summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; padding: 20px 12px; font-size: 19px; }
-.additional-training summary::-webkit-details-marker { display: none; }
-.additional-training summary:hover { background: var(--surface); }
-.additional-training[open] summary>.icon { transform: rotate(45deg); }
+.additional-training>h3 { padding: 20px 12px; font-size: 19px; }
 .additional-training ul { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; padding: 12px 12px 28px; }
 .additional-training h4 { font-size: 16px; }
 .additional-training li p { color: var(--muted); font-size: 14px; }

@@ -18,6 +18,9 @@ html.viewer-open { overflow: hidden; }
 .media-viewer-header h2 { font-size: 19px; line-height: 1.5; }
 .media-viewer-close { flex-shrink: 0; }
 .media-viewer-controls { display: flex; flex-shrink: 0; gap: 4px; }
+.media-viewer-download { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; white-space: nowrap; }
+.media-viewer-download:hover { background: var(--surface-raised); }
+.media-viewer-download .icon { width: 18px; height: 18px; }
 .media-viewer-zoom[aria-pressed='true'] { background: var(--surface-raised); }
 .media-viewer-body { overflow: auto; overscroll-behavior: contain; padding: 24px; background: var(--surface); direction: ltr; }
 .media-viewer-body:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
